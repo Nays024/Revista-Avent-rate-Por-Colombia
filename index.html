@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas - Revista Interactiva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="Imagenes/Logo.jpg" alt="Atlas" class="logo-img">
+                <span class="revista-label">Revista</span>
+            </div>
+            <a href="cuenta.html" class="user-btn">👤</a>
+        </div>
+    </header>
+
+    <main class="magazine-container">
+        <div class="sky-side left-cloud"></div> 
+
+        <div class="book-section">
+            <div class="magazine-frame">
+                <button class="nav-arrow prev" id="prevBtn">←</button>
+                
+                <div id="book" class="flip-book">
+                    <div class="page active">
+                        <img src="Imagenes/Portada.png" alt="Portada Atlas">
+                    </div>
+                    <div class="page">
+                        <img src="Imagenes/dos.png" alt="Página 2">
+                    </div>
+                    <div class="page">
+                        <img src="Imagenes/tres.png" alt="Página 3">
+                    </div>
+                    <div class="page">
+                        <img src="Imagenes/cuatro.png" alt="Página 4">
+                    </div>
+                    <div class="page">
+                        <img src="Imagenes/5.png" alt="Página 5">
+                    </div>
+                    <div class="page">
+                        <img src="Imagenes/6.png" alt="Página 6">
+                    </div>
+                     <div class="page">
+                        <img src="Imagenes/7.png" alt="Página 7">
+                    </div>
+                    <div class="page">
+                        <img src="Imagenes/8.png" alt="Página 8">
+                    </div>
+                </div>
+
+
+                <button class="nav-arrow next" id="nextBtn">→</button>
+            </div>
+
+           <div class="blue-toolbar">
+    <!-- Botón de Like -->
+    <button class="tool-icon" title="Like">👍</button>
+
+    <div class="zoom-tool" style="display: flex; align-items: center;">
+        <!-- Botón Zoom + -->
+        <span class="zoom-plus" style="color: var(--naranja); cursor: pointer; font-weight: bold; padding: 0 5px;">+</span>
+        
+        <!-- La barra ahora es un input para que sea funcional -->
+        <input type="range" class="zoom-bar" min="0.5" max="2" step="0.1" value="1" 
+               style="width: 100px; height: 12px; cursor: pointer;">
+        
+        <!-- Botón Zoom - -->
+        <span class="zoom-minus" style="color: var(--naranja); cursor: pointer; font-weight: bold; padding: 0 5px;">-</span>
+    </div>
+
+    <div class="right-tools">
+        <!-- Botón Compartir -->
+        <span class="tool-icon" title="Compartir" style="cursor: pointer;">🔗</span>
+        
+        <!-- Botón Pantalla Completa -->
+        <span class="tool-icon" title="Pantalla Completa" style="cursor: pointer; margin-left: 10px;">⛶</span>
+    </div>
+</div>
+
+            <div class="comment-area">
+                <div class="comment-input-group">
+                    <textarea placeholder="Cajon de comentarios"></textarea>
+                    <button class="btn-send">Enviar</button>
+                </div>
+            </div>
+
+            <footer class="footer-nav">
+                <div class="footer-links-row">
+                    <div class="nav-links">
+                        <a href="quienesomos.html">¿Quiénes somos?</a>
+                        <a href="suscripcio.html">Suscripción</a>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <span>🅾</span> <span>ⓕ</span> <span>ꚠ</span>
+                    </div>
+                </div>
+
+                <div class="plane-decoration">
+                    <img src="Imagenes/Avionchiqui.png" alt="Avion" class="plane-img">
+                </div>
+            </footer>
+        </div>
+
+        <div class="sky-side right-cloud"></div> 
+    </main>
+
+    <script>
+        // Lógica simple para pasar páginas
+        const pages = document.querySelectorAll('.page');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        let currentIndex = 0;
+
+        function showPage(index) {
+            pages[currentIndex].classList.remove('active');
+            currentIndex = (index + pages.length) % pages.length;
+            pages[currentIndex].classList.add('active');
+        }
+
+        nextBtn.addEventListener('click', () => showPage(currentIndex + 1));
+        prevBtn.addEventListener('click', () => showPage(currentIndex - 1));
+    </script>
+</body>
+</html>
